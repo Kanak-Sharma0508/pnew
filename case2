@@ -1,0 +1,35 @@
+import random
+words = ["apple", "banana", "orange", "grapes",
+         "mango", "yellow", "cherry","green"
+         "red", "papaya", "guava","blue","orange"]
+
+word = random.choice(words)
+
+
+letters = list(word)
+
+random.shuffle(letters)
+
+
+scrambled = ""
+for letter in letters:
+    scrambled = scrambled + letter
+
+attempts = 3
+
+print("Welcome to Word Scramble Game")
+print("Unscramble this word:", scrambled)
+
+while attempts > 0:
+    guess = input("Enter your guess: ")
+
+    if guess == word:
+        print("Correct! You win!")
+        break
+    else:
+        attempts = attempts - 1
+        print("Wrong guess")
+        print("Attempts left:", attempts)
+if attempts == 0:
+    print("You lost")
+    print("The correct word was:", word)
